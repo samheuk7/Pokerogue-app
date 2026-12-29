@@ -1,0 +1,19 @@
+{
+  "appId": "com.samheuk7.pokerogue",
+  "appName": "PokéRogue",
+  "webDir": "game/dist",
+  "backgroundColor": "#484050",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#484050"
+  }
+}

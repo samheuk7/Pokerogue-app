@@ -1,0 +1,49 @@
+appId: com.samheuk7.pokerogue
+productName: PokéRogue
+copyright: Copyright © 2026 Pagefault Games / samheuk7
+asar: true
+directories:
+  output: release
+  buildResources: build-assets
+files:
+  - electron/**/*
+  - package.json
+  - from: game/dist
+    to: game/dist
+    filter:
+      - "**/*"
+      - "!**/*.map"
+  - "!ios/**"
+  - "!android/**"
+  - "!game/src/**"
+  - "!game/assets/**"
+  - "!game/locales/**"
+  - "!game/node_modules/**"
+  - "!game/test/**"
+mac:
+  category: public.app-category.games
+  icon: build-assets/icon.png
+  darkModeSupport: true
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - universal
+dmg:
+  title: PokéRogue Universal
+win:
+  icon: build-assets/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

@@ -1,0 +1,32 @@
+{
+  "name": "pokerogue-universal-app",
+  "version": "1.0.0",
+  "description": "Universal multi-platform wrapper for samheuk7/pokerogue (macOS Universal, Windows, iOS, Android)",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "game:submodules": "git -C game submodule update --init --recursive --depth 1",
+    "game:install": "bun install --cwd game",
+    "game:build": "node scripts/build-web.mjs",
+    "icons:prepare": "node scripts/prepare-icons.mjs",
+    "desktop:dev": "electron .",
+    "desktop:build:mac": "npm run icons:prepare && electron-builder --mac --universal",
+    "desktop:build:mac:dir": "npm run icons:prepare && electron-builder --mac --universal --dir",
+    "desktop:build:win": "npm run icons:prepare && electron-builder --win --x64",
+    "mobile:sync": "cap sync",
+    "mobile:ios:open": "cap open ios",
+    "mobile:android:open": "cap open android",
+    "build:all-web": "npm run game:build && npm run mobile:sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  }
+}

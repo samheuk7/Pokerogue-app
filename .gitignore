@@ -1,0 +1,7 @@
+node_modules/
+release/
+build-assets/
+.DS_Store
+*.log
+ios/App/App/public/
+android/app/src/main/assets/public/
