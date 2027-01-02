@@ -54,6 +54,12 @@ let mainWindow = null;
 let appConfig = null;
 
 function resolveWebDistDir() {
+  if (app.isPackaged) {
+    const externalDist = path.join(process.resourcesPath, "web-dist");
+    if (fs.existsSync(path.join(externalDist, "index.html"))) {
+      return externalDist;
+    }
+  }
   return path.resolve(__dirname, "..", "game", "dist");
 }
 
